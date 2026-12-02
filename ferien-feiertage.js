@@ -137,6 +137,15 @@
         };
       }
     });
+    const wohnsitzland = ["DE", "HR"].includes(daten.residenceCountry)
+      ? daten.residenceCountry
+      : laenderEinstellungen.HR.enabled &&
+        !laenderEinstellungen.DE.enabled
+        ? "HR"
+        : "DE";
+    Object.keys(laender).forEach(function (code) {
+      laenderEinstellungen[code].enabled = code === wohnsitzland;
+    });
 
     const kategorien = { ...standardEinstellungen.categories };
     if (daten.categories && typeof daten.categories === "object") {
@@ -167,6 +176,7 @@
       : standardEinstellungen.reminders.days.slice();
 
     return {
+      residenceCountry: wohnsitzland,
       countries: laenderEinstellungen,
       categories: kategorien,
       colors: farben,
@@ -344,16 +354,13 @@
   }
 
   function laenderAuswahl() {
-    return Object.keys(laender).filter(function (code) {
-      return einstellungen.countries[code].enabled;
-    }).map(function (code) {
-      return {
-        code: code,
-        subdivisionCode: code === "DE"
-          ? einstellungen.countries.DE.subdivisionCode
-          : ""
-      };
-    });
+    const code = einstellungen.residenceCountry;
+    return [{
+      code: code,
+      subdivisionCode: code === "DE"
+        ? einstellungen.countries.DE.subdivisionCode
+        : ""
+    }];
   }
 
   function erstelleApiUrl(land, typ) {
@@ -1030,8 +1037,8 @@
   }
 
   function fuelleFormular() {
-    elemente.landDE.checked = einstellungen.countries.DE.enabled;
-    elemente.landHR.checked = einstellungen.countries.HR.enabled;
+    elemente.landDE.checked = einstellungen.residenceCountry === "DE";
+    elemente.landHR.checked = einstellungen.residenceCountry === "HR";
     elemente.bundesland.value =
       einstellungen.countries.DE.subdivisionCode || "DE-BY";
     elemente.kategorieSchulferien.checked = einstellungen.categories.school;
@@ -1055,12 +1062,13 @@
   }
 
   function leseFormular() {
+    einstellungen.residenceCountry = elemente.landHR.checked ? "HR" : "DE";
     einstellungen.countries.DE = {
-      enabled: elemente.landDE.checked,
+      enabled: einstellungen.residenceCountry === "DE",
       subdivisionCode: elemente.bundesland.value
     };
     einstellungen.countries.HR = {
-      enabled: elemente.landHR.checked,
+      enabled: einstellungen.residenceCountry === "HR",
       subdivisionCode: ""
     };
     einstellungen.categories = {
@@ -1088,7 +1096,7 @@
     };
   }
 
-  function speichereEinstellungen(datenAbrufen) {
+  function speichereEinstellungen(datenAbrufen, erzwingen) {
     leseFormular();
     try {
       localStorage.setItem(
@@ -1099,7 +1107,7 @@
         "Einstellungen auf diesem Gerät gespeichert.";
       zeichneAlles();
       pruefeErinnerungen();
-      if (datenAbrufen) void aktualisiereDaten(false);
+      if (datenAbrufen) void aktualisiereDaten(Boolean(erzwingen));
     } catch (fehler) {
       console.error("Ferieneinstellungen konnten nicht gespeichert werden.", fehler);
       elemente.status.textContent =
@@ -1285,10 +1293,18 @@
   }
 
   function aktualisiereFormularMitglieder() {
+    const vorherigeRegion = einstellungen.residenceCountry + ":" +
+      einstellungen.countries.DE.subdivisionCode;
     leseFormular();
     aktualisiereLaenderfelder();
     aktualisiereErinnerungsfelder();
-    speichereEinstellungen(true);
+    const aktuelleRegion = einstellungen.residenceCountry + ":" +
+      einstellungen.countries.DE.subdivisionCode;
+    if (vorherigeRegion !== aktuelleRegion) {
+      elemente.erinnerungsListe.replaceChildren();
+      elemente.erinnerungsBox.hidden = true;
+    }
+    speichereEinstellungen(true, true);
   }
 
   async function schulEreignisseFuerRegion(landCode, subdivisionCode) {

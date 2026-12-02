@@ -276,6 +276,69 @@
       "Family created. You are an administrator."
     ],
     "Familien-Notizen": ["Obiteljske bilješke", "Family notes"],
+    "Familien-Notizen ♡": [
+      "Obiteljske bilješke ♡",
+      "Family notes ♡"
+    ],
+    "Alles, was wir festhalten möchten.": [
+      "Sve što želimo zabilježiti.",
+      "Everything we want to remember."
+    ],
+    "Notizen werden derzeit nur auf diesem Gerät gespeichert.": [
+      "Bilješke se trenutačno spremaju samo na ovom uređaju.",
+      "Notes are currently stored only on this device."
+    ],
+    "Notiz hinzufügen": ["Dodaj bilješku", "Add a note"],
+    "Neue Notiz": ["Nova bilješka", "New note"],
+    "Notiz bearbeiten": ["Uredi bilješku", "Edit note"],
+    "Titel": ["Naslov", "Title"],
+    "Inhalt": ["Sadržaj", "Content"],
+    "Geschrieben von": ["Autor", "Written by"],
+    "Farbe": ["Boja", "Color"],
+    "Rosa": ["Ružičasta", "Pink"],
+    "Salbei": ["Kadulja", "Sage"],
+    "Creme": ["Krem", "Cream"],
+    "Lavendel": ["Svijetloljubičasta", "Lavender"],
+    "Hellblau": ["Svijetloplava", "Light blue"],
+    "Wichtige Notiz": ["Važna bilješka", "Important note"],
+    "Erstellt am": ["Datum izrade:", "Created:"],
+    "Notiz gespeichert.": [
+      "Bilješka je spremljena.",
+      "Note saved."
+    ],
+    "Notiz aktualisiert.": [
+      "Bilješka je ažurirana.",
+      "Note updated."
+    ],
+    "Notiz gelöscht.": ["Bilješka je izbrisana.", "Note deleted."],
+    "Diese Notiz wurde bereits entfernt.": [
+      "Ova je bilješka već uklonjena.",
+      "This note has already been removed."
+    ],
+    "Diese Notiz wirklich löschen?": [
+      "Želiš li zaista izbrisati ovu bilješku?",
+      "Are you sure you want to delete this note?"
+    ],
+    "Änderungen verwerfen?": [
+      "Odbaciti izmjene?",
+      "Discard changes?"
+    ],
+    "Notizen konnten nicht geladen werden.": [
+      "Bilješke nije moguće učitati.",
+      "Notes could not be loaded."
+    ],
+    "Notizen konnten nicht gespeichert werden.": [
+      "Bilješke nije moguće spremiti.",
+      "Notes could not be saved."
+    ],
+    "Bitte ergänze Titel, Inhalt und Namen.": [
+      "Unesi naslov, sadržaj i ime.",
+      "Please enter a title, content, and name."
+    ],
+    "Noch keine Notizen. Füge die erste hinzu.": [
+      "Još nema bilješki. Dodaj prvu.",
+      "No notes yet. Add the first one."
+    ],
     "Familienkonto": ["Obiteljski račun", "Family account"],
     "Familienkonto & Verbindung": ["Obiteljski račun i povezivanje", "Family account & connection"],
     "Familienmitglied hinzufügen": ["Dodaj člana obitelji", "Add family member"],
@@ -348,6 +411,8 @@
       "Danas nemamo ništa na rasporedu – uživajte u zajedničkom vremenu!",
       "Nothing planned today—enjoy your time together!"
     ],
+    "Heute ♡": ["Danas ♡", "Today ♡"],
+    "Kalender schließen": ["Zatvori kalendar", "Close calendar"],
     "Hintergrundbild anpassen": ["Prilagodi pozadinsku fotografiju", "Adjust background photo"],
     "Hintergrundbild entfernen": ["Ukloni pozadinsku fotografiju", "Remove background image"],
     "Hintergrundbild ändern": ["Promijeni pozadinsku fotografiju", "Change background image"],
@@ -425,6 +490,12 @@
     "Priorität": ["Važnost", "Priority"],
     "Dringend": ["Hitno", "Urgent"],
     "Wichtig": ["Važno", "Important"],
+    "Wohnsitzland": ["Država prebivališta", "Country of residence"],
+    "Bereich schließen": ["Zatvori odjeljak", "Close section"],
+    "Du hast ungespeicherte Änderungen. Möchtest du den Bereich wirklich schließen?": [
+      "Imaš nespremljene izmjene. Želiš li zaista zatvoriti odjeljak?",
+      "You have unsaved changes. Are you sure you want to close this section?"
+    ],
     "Zusätzliche Notizen": ["Dodatne bilješke", "Additional notes"],
     "Notizen oder Details (optional)": [
       "Bilješke ili pojedinosti (nije obavezno)",

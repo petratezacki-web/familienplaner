@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">  
     <link rel="stylesheet" href="einkaufsliste.css">
   <link rel="stylesheet" href="stundenplan.css">
+  <link rel="stylesheet" href="familien-notizen.css">
   <style>  
 
    </style>
@@ -292,6 +293,52 @@ h2 {
   min-width: 45px;
   margin: 0;
   padding: 10px;
+}
+
+.kalenderKopfAktionen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kalenderKopf #kalenderSchliessenOben,
+.kalenderKopf .hauptbereichSchliessen,
+.hauptbereichSchliessen,
+#familieAnsicht .hauptbereichSchliessen {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(117, 72, 86, 0.18);
+  border-radius: 12px;
+  background: #EBCBD3;
+  color: #754856;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.einkaufKopf,
+.stundenplanKopf,
+.familieAnsichtKopf {
+  position: relative;
+  padding-right: 44px;
+  padding-left: 44px;
+}
+
+.einkaufKopf .hauptbereichSchliessen,
+.stundenplanKopf .hauptbereichSchliessen,
+.familieAnsichtKopf .hauptbereichSchliessen {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.familieAnsichtKopf {
+  text-align: center;
+}
+
+.familieAnsichtKopf h2 {
+  margin-top: 0;
 }
 
 .kalenderRaster {
@@ -2702,6 +2749,38 @@ body {
     transition: none;
   }
 }
+
+#kalenderAnsicht .kalenderTag.kalenderHeute {
+  border-radius: 12px;
+  background-color: #EBCBD3 !important;
+  background-image: none !important;
+}
+
+.kalenderHeuteLabel {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 4px auto 0;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(235, 203, 211, 0.92);
+  color: #754856;
+  font-family: "Dancing Script", cursive;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+
+@media (max-width: 600px) {
+  .kalenderHeuteLabel {
+    margin-top: 3px;
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+}
 </style>
   </head>
   <body>
@@ -2784,7 +2863,9 @@ body {
       <span class="hauptkarteIcon" aria-hidden="true">🎂</span>
       <strong>Geburtstage</strong>
     </button>
-    <article id="familienNotizenButton" class="hauptkarte">
+    <article id="familienNotizenButton" class="hauptkarte" role="button"
+      tabindex="0" aria-expanded="false"
+      aria-controls="familienNotizenAnsicht">
       <span class="hauptkarteIcon" aria-hidden="true">📝</span>
       <strong>Familien-Notizen</strong>
     </article>
@@ -2827,6 +2908,9 @@ body {
     <header class="einkaufKopf">
       <h2 id="einkaufTitel">Unsere Einkaufsliste <span aria-hidden="true">♡</span></h2>
       <p>Gemeinsam einkaufen, nichts vergessen.</p>
+      <button id="einkaufSchliessenOben" class="hauptbereichSchliessen"
+        type="button" aria-label="Bereich schließen"
+        title="Bereich schließen">×</button>
     </header>
 
     <p id="einkaufMeldung" class="einkaufMeldung" role="status"
@@ -2941,6 +3025,9 @@ body {
     <header class="stundenplanKopf">
       <h2 id="stundenplanTitel">Unser Stundenplan ♡</h2>
       <p>Schule, Aufgaben und Termine gut organisiert.</p>
+      <button id="stundenplanSchliessenOben" class="hauptbereichSchliessen"
+        type="button" aria-label="Bereich schließen"
+        title="Bereich schließen">×</button>
     </header>
 
     <div class="stundenplanPanel">
@@ -3232,7 +3319,12 @@ body {
   </section>
 
 <section id="familieAnsicht" hidden>
-<h2><span style="color:#E7A4BA;">♥</span> Unsere Familie <span id="familieAnzahl"></span></h2>
+<header class="familieAnsichtKopf">
+  <h2><span style="color:#E7A4BA;">♥</span> Unsere Familie <span id="familieAnzahl"></span></h2>
+  <button id="familieSchliessenOben" class="hauptbereichSchliessen"
+    type="button" aria-label="Bereich schließen"
+    title="Bereich schließen">×</button>
+</header>
   <p>Jedes Familienmitglied hat seine eigene Farbe.</p>
 
   <div id="familieListe"></div>
@@ -3266,11 +3358,92 @@ body {
   <button type="button" id="familieZurueck">Zurück</button>
 </div>
 </section>
+<section id="familienNotizenAnsicht" class="notizenAnsicht" hidden
+  aria-labelledby="familienNotizenTitel">
+  <header class="notizenKopf">
+    <h2 id="familienNotizenTitel">Familien-Notizen ♡</h2>
+    <p>Alles, was wir festhalten möchten.</p>
+    <button id="familienNotizenSchliessenOben"
+      class="hauptbereichSchliessen" type="button"
+      aria-label="Bereich schließen" title="Bereich schließen">×</button>
+  </header>
+  <p class="notizenLokalHinweis">
+    Notizen werden derzeit nur auf diesem Gerät gespeichert.
+  </p>
+
+  <p id="familienNotizenMeldung" class="notizenMeldung" role="status"
+    aria-live="polite" hidden></p>
+
+  <div class="notizenAktionen">
+    <button id="familienNotizHinzufuegen" class="notizenPrimaer"
+      type="button"><span aria-hidden="true">＋</span><span>Notiz hinzufügen</span></button>
+  </div>
+
+  <form id="familienNotizForm" class="notizenForm" hidden>
+    <h3 id="familienNotizFormTitel">Neue Notiz</h3>
+    <label class="notizenFeld" for="familienNotizTitel">
+      <span>Titel</span>
+      <input id="familienNotizTitel" name="title" type="text"
+        maxlength="120" required>
+    </label>
+    <label class="notizenFeld" for="familienNotizText">
+      <span>Inhalt</span>
+      <textarea id="familienNotizText" name="body" rows="5"
+        maxlength="5000" required></textarea>
+    </label>
+    <label class="notizenFeld" for="familienNotizAutor">
+      <span>Geschrieben von</span>
+      <input id="familienNotizAutor" name="author" type="text"
+        list="familienNotizMitglieder" maxlength="80" required>
+      <datalist id="familienNotizMitglieder"></datalist>
+    </label>
+    <fieldset class="notizenFarben">
+      <legend>Farbe</legend>
+      <label class="notizenFarbwahl notizenFarbwahlRosa">
+        <input type="radio" name="color" value="pink" checked>
+        <span>Rosa</span>
+      </label>
+      <label class="notizenFarbwahl notizenFarbwahlSalbei">
+        <input type="radio" name="color" value="sage">
+        <span>Salbei</span>
+      </label>
+      <label class="notizenFarbwahl notizenFarbwahlCreme">
+        <input type="radio" name="color" value="cream">
+        <span>Creme</span>
+      </label>
+      <label class="notizenFarbwahl notizenFarbwahlLavendel">
+        <input type="radio" name="color" value="lavender">
+        <span>Lavendel</span>
+      </label>
+      <label class="notizenFarbwahl notizenFarbwahlHellblau">
+        <input type="radio" name="color" value="blue">
+        <span>Hellblau</span>
+      </label>
+    </fieldset>
+    <label class="notizenWichtig">
+      <input id="familienNotizWichtig" name="important" type="checkbox">
+      <span>Wichtige Notiz</span>
+    </label>
+    <div class="notizenFormAktionen">
+      <button id="familienNotizAbbrechen" type="button">Abbrechen</button>
+      <button class="notizenPrimaer" type="submit">Speichern</button>
+    </div>
+  </form>
+
+  <div id="familienNotizenListe" class="notizenListe"
+    aria-live="polite"></div>
+  <button id="familienNotizenZurueck" class="notizenZurueck"
+    type="button">Zurück</button>
+</section>
 <section id="kalenderAnsicht" hidden>
   <div class="kalenderKopf">
     <button id="monatZurueck" type="button">❮</button>
     <h2 id="kalenderMonat"></h2>
-    <button id="monatWeiter" type="button">❯</button>
+    <div class="kalenderKopfAktionen">
+      <button id="monatWeiter" type="button">❯</button>
+      <button id="kalenderSchliessenOben" type="button"
+        aria-label="Kalender schließen" title="Kalender schließen">×</button>
+    </div>
   </div>
 
   <div id="kalenderRaster" class="kalenderRaster"></div>
@@ -3305,8 +3478,13 @@ body {
     <button id="geburtstagsMonatZurueck" type="button"
       aria-label="Vorheriger Monat">❮</button>
     <h2 id="geburtstagsKalenderMonat"></h2>
-    <button id="geburtstagsMonatWeiter" type="button"
-      aria-label="Nächster Monat">❯</button>
+    <div class="kalenderKopfAktionen">
+      <button id="geburtstagsMonatWeiter" type="button"
+        aria-label="Nächster Monat">❯</button>
+      <button id="geburtstageSchliessenOben" class="hauptbereichSchliessen"
+        type="button" aria-label="Bereich schließen"
+        title="Bereich schließen">×</button>
+    </div>
   </div>
 
   <div id="geburtstagsKalenderRaster" class="kalenderRaster"></div>
@@ -3582,13 +3760,17 @@ body {
       Feiertage und Schulferien werden ohne personenbezogene Daten direkt von
       OpenHolidays geladen. Die zuletzt geladenen Daten bleiben offline verfügbar.
     </p>
-    <div class="ferienLaender">
+    <strong>Wohnsitzland</strong>
+    <div class="ferienLaender" role="radiogroup"
+      aria-label="Wohnsitzland">
       <label class="ferienLand">
-        <input id="ferienLandDE" type="checkbox" checked>
+        <input id="ferienLandDE" name="ferienWohnsitzland" type="radio"
+          value="DE" checked>
         <span>Deutschland</span>
       </label>
       <label class="ferienLand">
-        <input id="ferienLandHR" type="checkbox">
+        <input id="ferienLandHR" name="ferienWohnsitzland" type="radio"
+          value="HR">
         <span>Kroatien</span>
       </label>
     </div>
@@ -3943,6 +4125,13 @@ terminPolja.forEach((polje, index) => {
       nummer.textContent = tag;
       feld.appendChild(nummer);
 
+      if (feld.classList.contains("kalenderHeute")) {
+        const heuteLabel = document.createElement("span");
+        heuteLabel.className = "kalenderHeuteLabel";
+        heuteLabel.textContent = "Heute ♡";
+        feld.appendChild(heuteLabel);
+      }
+
       const datum =
         jahr + "-" +
         String(monatszahl + 1).padStart(2, "0") + "-" +
@@ -3979,6 +4168,25 @@ terminPolja.forEach((polje, index) => {
   }
 
   window.familienplanerZeichneKalender = zeichneKalender;
+
+  function planeTagesaktualisierung() {
+    const jetzt = new Date();
+    const morgen = new Date(
+      jetzt.getFullYear(),
+      jetzt.getMonth(),
+      jetzt.getDate() + 1
+    );
+    window.setTimeout(function () {
+      if (!ansicht.hidden) zeichneKalender();
+      planeTagesaktualisierung();
+    }, morgen.getTime() - jetzt.getTime() + 50);
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !ansicht.hidden) zeichneKalender();
+  });
+  planeTagesaktualisierung();
+
   document.addEventListener(
     "familienplaner:languagechange",
     zeichneKalender
@@ -4000,10 +4208,15 @@ terminPolja.forEach((polje, index) => {
     zeichneKalender();
   });
 
-  document.getElementById("kalenderSchliessen").addEventListener("click", () => {
+  function schliesseKalender() {
     ansicht.hidden = true;
     document.querySelector(".meni").scrollIntoView({ behavior: "smooth" });
-  });
+  }
+
+  document.getElementById("kalenderSchliessen")
+    .addEventListener("click", schliesseKalender);
+  document.getElementById("kalenderSchliessenOben")
+    .addEventListener("click", schliesseKalender);
 })();
 </script>
 <script>
@@ -4807,6 +5020,7 @@ document.getElementById("familieAnzahl").textContent = "(" + mitglieder.length +
 
       const farbBereich = document.createElement("div");
      farbBereich.className = "familieEditor";
+      farbBereich.dataset.unsavedChanges = "true";
 
       const farbe = document.createElement("input");
       farbe.type = "color";
@@ -6343,5 +6557,160 @@ karte.append(farbpunkt, name, akcije);
 <script src="stundenplan.js"></script>
 <script src="einkaufsliste.js"></script>
 <script src="i18n.js"></script>
+<script src="familien-notizen.js"></script>
+<script>
+(function () {
+  const uebersetzbareAnsichten = [
+    {
+      view: "einkaufslisteAnsicht",
+      card: "einkaufslisteButton",
+      back: "einkaufZurueck",
+      close: "einkaufSchliessenOben"
+    },
+    {
+      view: "stundenplanAnsicht",
+      card: "stundenplanButton",
+      back: "stundenplanZurueck",
+      close: "stundenplanSchliessenOben"
+    },
+    {
+      view: "familieAnsicht",
+      card: "familieButton",
+      back: "familieZurueck",
+      close: "familieSchliessenOben"
+    },
+    {
+      view: "familienNotizenAnsicht",
+      card: "familienNotizenButton",
+      back: "familienNotizenZurueck",
+      close: "familienNotizenSchliessenOben"
+    },
+    {
+      view: "kalenderAnsicht",
+      card: "kalenderButton",
+      back: "kalenderSchliessen",
+      close: "kalenderSchliessenOben"
+    },
+    {
+      view: "geburtstageAnsicht",
+      card: "geburtstageButton",
+      back: "geburtstageZurueck",
+      close: "geburtstageSchliessenOben"
+    }
+  ];
+  const unsavedFieldSelector = [
+    "form input:not([type='hidden'])",
+    "form select",
+    "form textarea",
+    "#geburtstagForm input",
+    "#geburtstagForm select",
+    "#familieAnsicht .familieFormular input",
+    "#familieAnsicht .familieFormular select",
+    "#einkaufGeschaeftePanel input"
+  ].join(", ");
+  const startwerte = new WeakMap();
+  const ansichten = uebersetzbareAnsichten.map(function (eintrag) {
+    return {
+      element: document.getElementById(eintrag.view),
+      karte: document.getElementById(eintrag.card),
+      zurueck: document.getElementById(eintrag.back),
+      schliessen: document.getElementById(eintrag.close)
+    };
+  });
+
+  function feldwert(feld) {
+    if (feld.type === "checkbox" || feld.type === "radio") {
+      return feld.checked;
+    }
+    return feld.value;
+  }
+
+  function felderErfassen(container) {
+    container.querySelectorAll(unsavedFieldSelector).forEach(function (feld) {
+      startwerte.set(feld, feldwert(feld));
+    });
+  }
+
+  function feldIstUngueltig(feld) {
+    return !feld.closest("[hidden]") &&
+      !feld.closest("details:not([open])") &&
+      startwerte.has(feld) &&
+      startwerte.get(feld) !== feldwert(feld);
+  }
+
+  function hatUngespeicherteAenderungen(ansicht) {
+    if (ansicht.element.querySelector(
+      ".familieEditor[data-unsaved-changes='true']"
+    )) return true;
+
+    return Array.from(
+      ansicht.element.querySelectorAll(unsavedFieldSelector)
+    ).some(feldIstUngueltig);
+  }
+
+  function bestaetigeSchliessen(ansicht, event) {
+    if (ansicht.element.hidden ||
+        !hatUngespeicherteAenderungen(ansicht)) return;
+
+    const text = window.familienplanerI18n
+      ? window.familienplanerI18n.t(
+        "Du hast ungespeicherte Änderungen. Möchtest du den Bereich wirklich schließen?"
+      )
+      : "Du hast ungespeicherte Änderungen. Möchtest du den Bereich wirklich schließen?";
+    if (window.confirm(text)) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+
+  ansichten.forEach(function (ansicht) {
+    felderErfassen(ansicht.element);
+    ansicht.zurueck.addEventListener("click", function (event) {
+      bestaetigeSchliessen(ansicht, event);
+    }, true);
+    ansicht.karte.addEventListener("click", function (event) {
+      bestaetigeSchliessen(ansicht, event);
+    }, true);
+    if (ansicht.schliessen.id !== "kalenderSchliessenOben") {
+      ansicht.schliessen.addEventListener("click", function () {
+        ansicht.zurueck.click();
+      });
+    } else {
+      ansicht.schliessen.addEventListener("click", function (event) {
+        bestaetigeSchliessen(ansicht, event);
+      }, true);
+    }
+  });
+
+  const observer = new MutationObserver(function (mutationen) {
+    mutationen.forEach(function (mutation) {
+      if (mutation.type === "childList") {
+        const familyView = document.getElementById("familieAnsicht");
+        const familyList = document.getElementById("familieListe");
+        if (familyList.contains(mutation.target)) {
+          window.requestAnimationFrame(function () {
+            felderErfassen(familyView);
+          });
+        }
+        return;
+      }
+      if (mutation.attributeName !== "hidden") return;
+      const ansicht = ansichten.find(function (eintrag) {
+        return eintrag.element.contains(mutation.target) &&
+          mutation.target !== eintrag.element;
+      });
+      if (ansicht && !mutation.target.hidden) {
+        felderErfassen(mutation.target);
+      }
+    });
+  });
+  observer.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["hidden"],
+    childList: true,
+    subtree: true
+  });
+})();
+</script>
 </body>
 </html>

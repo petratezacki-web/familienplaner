@@ -1,0 +1,348 @@
+.notizenAnsicht {
+  width: calc(100% - 32px);
+  max-width: 1000px;
+  margin: 22px auto 36px;
+  padding: 20px;
+  border: 1px solid rgba(82, 110, 87, 0.18);
+  border-radius: 22px;
+  background: rgba(223, 232, 220, 0.76);
+  box-shadow: 0 8px 24px rgba(52, 85, 62, 0.12);
+  color: #34553E;
+  scroll-margin-top: 72px;
+}
+
+.notizenAnsicht[hidden],
+.notizenAnsicht [hidden] {
+  display: none !important;
+}
+
+.notizenKopf {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 0 44px;
+  text-align: center;
+}
+
+.notizenKopf h2 {
+  margin: 0;
+  color: #526E57;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(34px, 5vw, 44px);
+  line-height: 1.15;
+  text-shadow:
+    -1px -1px 0 rgba(248, 247, 242, 0.9),
+    0 -1px 0 rgba(248, 247, 242, 0.9),
+    1px -1px 0 rgba(248, 247, 242, 0.9),
+    -1px 0 0 rgba(248, 247, 242, 0.9),
+    1px 0 0 rgba(248, 247, 242, 0.9),
+    -1px 1px 0 rgba(248, 247, 242, 0.9),
+    0 1px 0 rgba(248, 247, 242, 0.9),
+    1px 1px 0 rgba(248, 247, 242, 0.9);
+}
+
+.notizenKopf p {
+  margin: 5px 0 0;
+  color: #526E57;
+  font-size: 14px;
+  text-shadow:
+    -1px -1px 0 rgba(248, 247, 242, 0.9),
+    0 -1px 0 rgba(248, 247, 242, 0.9),
+    1px -1px 0 rgba(248, 247, 242, 0.9),
+    -1px 0 0 rgba(248, 247, 242, 0.9),
+    1px 0 0 rgba(248, 247, 242, 0.9),
+    -1px 1px 0 rgba(248, 247, 242, 0.9),
+    0 1px 0 rgba(248, 247, 242, 0.9),
+    1px 1px 0 rgba(248, 247, 242, 0.9);
+}
+
+.notizenKopf .hauptbereichSchliessen {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.notizenAnsicht button {
+  min-width: 0;
+  margin: 0;
+  font-family: inherit;
+}
+
+.notizenMeldung {
+  margin: 0 0 14px;
+  padding: 10px 13px;
+  border: 1px solid rgba(82, 110, 87, 0.2);
+  border-radius: 12px;
+  background: rgba(248, 247, 242, 0.88);
+}
+
+.notizenLokalHinweis {
+  margin: -8px 0 14px;
+  color: #53675A;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.notizenAktionen {
+  margin-bottom: 14px;
+}
+
+.notizenPrimaer,
+.notizenZurueck,
+.notizenFormAktionen button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #819D7E;
+  border-radius: 13px;
+  background: #819D7E;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notizenAktionen .notizenPrimaer,
+.notizenZurueck {
+  width: 100%;
+}
+
+.notizenAktionen .notizenPrimaer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.notizenForm {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 18px;
+  border: 1px solid rgba(82, 110, 87, 0.2);
+  border-radius: 18px;
+  background: rgba(248, 247, 242, 0.78);
+  box-shadow: 0 4px 14px rgba(52, 85, 62, 0.08);
+}
+
+.notizenForm h3 {
+  margin: 0;
+  color: #526E57;
+}
+
+.notizenFeld {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.notizenFeld input,
+.notizenFeld textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid rgba(82, 110, 87, 0.3);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #344D3A;
+  font: inherit;
+  font-weight: 400;
+}
+
+.notizenFeld textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.notizenFeld input:focus,
+.notizenFeld textarea:focus {
+  outline: 3px solid rgba(129, 157, 126, 0.28);
+  border-color: #819D7E;
+}
+
+.notizenFarben {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.notizenFarben legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.notizenFarbwahl {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 5px 11px 5px 31px;
+  border: 1px solid rgba(52, 85, 62, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.notizenFarbwahl input {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #526E57;
+}
+
+.notizenFarbwahlRosa {
+  background: #F4DDE3;
+}
+
+.notizenFarbwahlSalbei {
+  background: #DFE8DC;
+}
+
+.notizenFarbwahlCreme {
+  background: #F5F3E9;
+}
+
+.notizenFarbwahlLavendel {
+  background: #E9E0F0;
+}
+
+.notizenFarbwahlHellblau {
+  background: #DDEAF5;
+}
+
+.notizenWichtig {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  font-weight: 600;
+}
+
+.notizenWichtig input {
+  width: 18px;
+  height: 18px;
+  accent-color: #819D7E;
+}
+
+.notizenFormAktionen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.notizenFormAktionen button:first-child {
+  border-color: #819D7E;
+  background: #F5F3E9;
+  color: #526E57;
+}
+
+.notizenListe {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.notizenKarte,
+.notizenLeer {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(52, 85, 62, 0.12);
+  border-radius: 17px;
+  background: var(--notiz-farbe, #F5F3E9);
+  box-shadow: 0 4px 13px rgba(52, 85, 62, 0.09);
+  overflow-wrap: anywhere;
+}
+
+.notizenKarte h3 {
+  margin: 0;
+  color: #344D3A;
+  font-size: 1.1rem;
+}
+
+.notizenKarteKopf {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notizenWichtigMarkierung {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  color: #754856;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.notizenText {
+  margin: 12px 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.notizenMetadaten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  color: #53675A;
+  font-size: 0.84rem;
+}
+
+.notizenKartenAktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.notizenKartenAktionen button {
+  padding: 7px 11px;
+  border: 1px solid rgba(82, 110, 87, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.58);
+  color: #34553E;
+  cursor: pointer;
+}
+
+.notizenKartenAktionen button:last-child {
+  color: #754856;
+}
+
+.notizenLeer {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+}
+
+.notizenZurueck {
+  border-color: rgba(82, 110, 87, 0.35);
+  background: rgba(248, 247, 242, 0.74);
+  color: #526E57;
+}
+
+.notizenPrimaer:hover,
+.notizenFormAktionen button:hover,
+.notizenKartenAktionen button:hover,
+.notizenZurueck:hover {
+  filter: brightness(0.97);
+}
+
+@media (max-width: 640px) {
+  .notizenAnsicht {
+    width: calc(100% - 16px);
+    margin: 14px auto 24px;
+    padding: 14px;
+  }
+
+  .notizenListe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notizenForm {
+    padding: 14px;
+  }
+}
